@@ -1,3 +1,6 @@
+"""
+Fonte de dados: GamerPower API (https://www.gamerpower.com/api-read)
+"""
 import html
 import json
 import os
@@ -10,10 +13,8 @@ import requests
 
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")  # @nomedocanal ou -100xxxxxxxxxx
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "") 
 
-# Filtro opcional de lojas, separadas por vírgula. Ex.: "steam,epic-games-store,gog"
-# Vazio = todas as lojas.
 PLATFORMS = [p.strip() for p in os.environ.get("PLATFORMS", "").split(",") if p.strip()]
 
 FIRST_RUN_LIMIT = int(os.environ.get("FIRST_RUN_LIMIT", "5"))
@@ -26,7 +27,7 @@ TG_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 
 def load_state():
-    """Retorna (ids_enviados, primeira_execucao)."""
+   
     if STATE_FILE.exists():
         return set(json.loads(STATE_FILE.read_text())), False
     return set(), True
